@@ -38,7 +38,25 @@ export function PrivacyPage({ consented, onResetConsent }: PrivacyPageProps) {
         </p>
         <p style={{ margin: 0 }}>
           Optional advertising (such as Google AdSense, when enabled) and analytics scripts are
-          loaded only after you click <strong>Accept all</strong> in the consent banner.
+          loaded only after you click <strong>Accept all</strong> in the consent banner. Learn{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "var(--accent)", fontWeight: 500 }}
+          >
+            how Google uses information from sites that use its services
+          </a>{" "}
+          or manage preferences in{" "}
+          <a
+            href="https://adssettings.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "var(--accent)", fontWeight: 500 }}
+          >
+            Google Ad Settings
+          </a>
+          .
         </p>
         <div>
           <button type="button" className="btn" onClick={onResetConsent}>

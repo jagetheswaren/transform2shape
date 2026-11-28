@@ -13,6 +13,7 @@ import { TipsPage } from "../pages/TipsPage";
 import { HistoryPage } from "../pages/HistoryPage";
 import { FailureMuseumPage } from "../pages/FailureMuseumPage";
 import { PrivacyPage } from "../pages/PrivacyPage";
+import { ContactPage } from "../pages/ContactPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { useJobPolling } from "../hooks/useJobPolling";
 
@@ -151,6 +152,9 @@ describe("Photo Coach, Quality Report, and Core Components", () => {
 
     rerender(<PrivacyPage consented={false} onResetConsent={vi.fn()} />);
     expect(screen.getByText("Privacy Policy")).toBeInTheDocument();
+
+    rerender(<ContactPage consented={false} />);
+    expect(screen.getByText(/Contact & Support/i)).toBeInTheDocument();
 
     const onOpenJob = vi.fn();
     rerender(

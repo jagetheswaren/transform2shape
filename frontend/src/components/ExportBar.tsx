@@ -6,6 +6,8 @@ interface ExportBarProps {
   files: JobFiles | null;
 }
 
+const PRINT_ORDER_URL = import.meta.env.VITE_PRINT_ORDER_URL || "";
+
 export function ExportBar({ jobId, files }: ExportBarProps) {
   const ready = Boolean(jobId && files);
 
@@ -47,6 +49,16 @@ export function ExportBar({ jobId, files }: ExportBarProps) {
               Download {item.label}
             </button>
           )
+        )}
+        {ready && PRINT_ORDER_URL && (
+          <a
+            href={PRINT_ORDER_URL}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="btn"
+          >
+            Order 3D Print
+          </a>
         )}
       </div>
     </div>

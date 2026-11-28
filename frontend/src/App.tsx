@@ -7,6 +7,7 @@ import { HistoryPage } from "./pages/HistoryPage";
 import { FailureMuseumPage } from "./pages/FailureMuseumPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
+import { ContactPage } from "./pages/ContactPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { type HistoryItem, loadHistory } from "./lib/history";
 
@@ -38,7 +39,11 @@ const PAGE_TITLES: Record<string, string> = {
   "/failures": "Failure Museum — Transform2Shape",
   "/privacy": "Privacy Policy — Transform2Shape",
   "/terms": "Terms of Use — Transform2Shape",
+  "/contact": "Contact — Transform2Shape",
 };
+
+const ADSENSE_CLIENT = import.meta.env.VITE_ADSENSE_CLIENT || "";
+const SPONSOR_URL = import.meta.env.VITE_SPONSOR_URL || "";
 
 export function App() {
   const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
@@ -49,6 +54,17 @@ export function App() {
   useEffect(() => {
     document.title = PAGE_TITLES[path] || "Page Not Found — Transform2Shape";
   }, [path]);
+
+  useEffect(() => {
+    if (!ADSENSE_CLIENT) return;
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="google-adsense-account"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "google-adsense-account";
+      meta.content = ADSENSE_CLIENT;
+      document.head.appendChild(meta);
+    }
+  }, []);
 
   useEffect(() => {
     function onPopState() {
@@ -116,6 +132,8 @@ export function App() {
         );
       case "/terms":
         return <TermsPage />;
+      case "/contact":
+        return <ContactPage consented={consented} />;
       default:
         return <NotFoundPage onGoHome={() => navigate("/")} />;
     }
@@ -196,6 +214,26 @@ export function App() {
           >
             Terms
           </a>
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/contact");
+            }}
+            style={{ color: "inherit" }}
+          >
+            Contact
+          </a>
+          {SPONSOR_URL && (
+            <a
+              href={SPONSOR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--accent)", fontWeight: 500 }}
+            >
+              Support
+            </a>
+          )}
           <span className="mono">Uploads auto-delete after 1h</span>
         </span>
       </footer>

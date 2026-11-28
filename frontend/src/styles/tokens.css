@@ -1,0 +1,47 @@
+:root {
+  /* Digital Turntable Studio palette */
+  --bg-page: #f3f0e8;
+  --bg-surface: #faf8f3;
+  --bg-muted: #eae5d9;
+  --bg-viewer: #1f2224;
+  --bg-viewer-surface: #282c2f;
+
+  --text-primary: #1c1b19;
+  --text-secondary: #4e4b44;
+  --text-muted: #6e6a61;
+  --text-on-dark: #f3f0e8;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #cfc9bc;
+  --border-strong: #b6afa0;
+  --border-viewer: #34393e;
+
+  /* Single accent: signal orange */
+  --accent: #e4572e;
+  --accent-hover: #c94620;
+  --accent-soft: #fbe8e2;
+
+  --success: #1b6b3a;
+  --success-soft: #e7f4ec;
+  --danger: #b42318;
+  --danger-soft: #fbeae8;
+  --warning: #8c520d;
+  --warning-soft: #fbf1df;
+
+  /* Typography */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-sm: 4px;
+
+  --transition-fast: 180ms ease-out;
+}

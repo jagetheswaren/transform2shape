@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 
+import { AdSlot } from "../components/AdSlot";
 import { Button } from "../components/Button";
 import { ExportBar } from "../components/ExportBar";
 import { FileDropZone } from "../components/FileDropZone";
@@ -33,6 +34,7 @@ const ModelViewer = lazy(() => import("../components/ModelViewer"));
 
 interface HomePageProps {
   history: HistoryItem[];
+  consented?: boolean;
   onHistoryChange: (next: HistoryItem[]) => void;
   selectedJobId: string | null;
   onSelectJobId: (jobId: string | null) => void;
@@ -40,6 +42,7 @@ interface HomePageProps {
 
 export function HomePage({
   history,
+  consented = false,
   onHistoryChange,
   selectedJobId,
   onSelectJobId,
@@ -344,6 +347,11 @@ export function HomePage({
             setSubmitError(null);
             onSelectJobId(item.jobId);
           }}
+        />
+        <AdSlot
+          slotId={import.meta.env.VITE_ADSENSE_SLOT || ""}
+          consented={consented}
+          placement="workbench-bottom"
         />
       </div>
     </main>

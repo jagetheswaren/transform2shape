@@ -7,6 +7,7 @@ import { ExportBar } from "../components/ExportBar";
 import { HistoryStrip } from "../components/HistoryStrip";
 import { PhotoCoachCard } from "../components/PhotoCoachCard";
 import { QualityReport } from "../components/QualityReport";
+import { AdSlot } from "../components/AdSlot";
 import { AboutPage } from "../pages/AboutPage";
 import { TipsPage } from "../pages/TipsPage";
 import { HistoryPage } from "../pages/HistoryPage";
@@ -223,5 +224,15 @@ describe("useJobPolling", () => {
     await waitFor(() => {
       expect(screen.getByTestId("status").textContent).toBe("done");
     });
+  });
+
+  it("gates AdSlot on consent and shows debug preview when ?ad_debug=1 is present", () => {
+    window.history.pushState(null, "", "/?ad_debug=1");
+    const { rerender } = render(<AdSlot slotId="123456" consented={false} placement="workbench-bottom" />);
+    expect(screen.queryByTestId("ad-slot-workbench-bottom")).not.toBeInTheDocument();
+
+    rerender(<AdSlot slotId="123456" consented={true} placement="workbench-bottom" />);
+    expect(screen.getByTestId("ad-slot-workbench-bottom")).toHaveTextContent(/Advertisement · Debug Preview/i);
+    window.history.pushState(null, "", "/");
   });
 });

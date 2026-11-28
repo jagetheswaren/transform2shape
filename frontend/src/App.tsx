@@ -83,6 +83,7 @@ export function App() {
         return (
           <HomePage
             history={history}
+            consented={consented}
             onHistoryChange={setHistory}
             selectedJobId={selectedJobId}
             onSelectJobId={setSelectedJobId}

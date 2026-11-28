@@ -18,10 +18,11 @@ jobs:
         working-directory: backend
         run: |
           python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install fastapi uvicorn python-multipart pydantic-settings pillow pytest httpx trimesh numpy scipy fast-simplification rembg onnxruntime
-      - name: Run pytest (API + mesh export unit tests)
+      - name: Run pytest suite
         working-directory: backend
-        run: pytest -v tests/test_api.py tests/test_mesh_export.py
+        run: pytest -v tests
 
   frontend-build:
     runs-on: ubuntu-latest

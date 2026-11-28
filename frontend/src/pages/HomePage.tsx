@@ -186,7 +186,7 @@ export function HomePage({
         )}
 
         <section className="panel">
-          <h2 className="panel-title">1. Photo Coach &amp; Setup</h2>
+          <h2 className="panel-title">1. Photo</h2>
           <FileDropZone
             selectedFile={selectedFile}
             previewSrc={localPreview}
@@ -194,17 +194,32 @@ export function HomePage({
             validationError={validationError}
             onFileSelect={handleFileSelect}
           />
+        </section>
 
-          <PhotoCoachCard
-            loading={precheck.loading}
-            result={precheck.result}
-            error={precheck.error}
-          />
+        <section className="panel">
+          <h2 className="panel-title">2. Check</h2>
+          {!selectedFile && !precheck.loading && !precheck.result ? (
+            <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: 0 }}>
+              Photo Coach checks sharpness, lighting, framing, and background after you pick an image.
+            </p>
+          ) : (
+            <PhotoCoachCard
+              loading={precheck.loading}
+              result={precheck.result}
+              error={precheck.error}
+            />
+          )}
+        </section>
 
+        <section className="panel">
+          <h2 className="panel-title">3. Settings</h2>
           <PresetPicker value={preset} disabled={isProcessing} onChange={setPreset} />
           <SizeInput heightMm={heightMm} disabled={isProcessing} onChange={setHeightMm} />
+        </section>
 
-          <div style={{ marginTop: "14px", display: "flex", gap: "8px" }}>
+        <section className="panel">
+          <h2 className="panel-title">4. Generate</h2>
+          <div style={{ display: "flex", gap: "8px" }}>
             <Button
               variant="primary"
               disabled={!selectedFile || isProcessing}
@@ -222,15 +237,21 @@ export function HomePage({
             )}
           </div>
 
-          <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: "10px 0 0" }}>
-            Processing usually takes 10 to 40 seconds on GPU (longer on CPU). Cancel stops queued
+          {!selectedFile && (
+            <p style={{ fontSize: "12px", color: "var(--text-secondary)", margin: "8px 0 0", fontWeight: 500 }}>
+              Add a photo to start.
+            </p>
+          )}
+
+          <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: "8px 0 0" }}>
+            Processing takes about 15 to 40 seconds on RTX 3050 (longer on CPU). Cancel stops queued
             jobs immediately or between pipeline stages.
           </p>
         </section>
 
         {(job || submitError || polling.error) && (
           <section className="panel" aria-live="polite">
-            <h2 className="panel-title">2. Pipeline Status</h2>
+            <h2 className="panel-title">5. Pipeline Status</h2>
 
             {submitError && (
               <StatusMessage

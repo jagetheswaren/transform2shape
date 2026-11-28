@@ -58,7 +58,7 @@ function TurntableModel({
   onLoadError,
 }: TurntableModelProps) {
   const [sceneObj, setSceneObj] = useState<THREE.Group | null>(null);
-  const [fitDist, setFitDist] = useState(1.8);
+  const [fitDist, setFitDist] = useState(2.1);
   const originalMatsRef = useRef<WeakMap<THREE.Mesh, THREE.Material | THREE.Material[]>>(
     new WeakMap()
   );
@@ -89,7 +89,7 @@ function TurntableModel({
 
         const box = new THREE.Box3().setFromObject(gltf.scene);
         const sphere = box.getBoundingSphere(new THREE.Sphere());
-        const dist = Math.max(1.4, sphere.radius * 2.45);
+        const dist = Math.max(1.75, sphere.radius * 2.75);
         setFitDist(dist);
         const [x, y, z] = cameraCoords("perspective", dist);
         camera.position.set(x, y, z);
@@ -327,6 +327,7 @@ export default function ModelViewer({
       />
 
       <div className="viewer-canvas-wrap viewer-ticks">
+        <span className="viewer-ticks-extra" aria-hidden="true" />
         {!webglOk ? (
           <div className="viewer-placeholder">
             {compareImageUrl ? (
@@ -379,17 +380,18 @@ export default function ModelViewer({
             <Canvas
               dpr={[1, 2]}
               frameloop={activeLoop}
-              camera={{ position: [1.5, 0.9, 1.8], fov: 42 }}
+              camera={{ position: [1.6, 1.0, 2.05], fov: 42 }}
               gl={{ preserveDrawingBuffer: true, antialias: true }}
               onCreated={({ gl }) => {
                 canvasElRef.current = gl.domElement;
               }}
             >
               <color attach="background" args={["#1f2224"]} />
-              <ambientLight intensity={0.7} />
-              <hemisphereLight args={["#faf8f3", "#2b2f33", 0.65]} />
-              <directionalLight position={[4, 6, 4]} intensity={1.15} />
-              <directionalLight position={[-4, 2, -3]} intensity={0.45} />
+              <ambientLight intensity={0.85} />
+              <hemisphereLight args={["#fffdf8", "#3a4046", 0.9]} />
+              <directionalLight position={[4, 6, 4]} intensity={1.45} />
+              <directionalLight position={[-4, 3, -2]} intensity={0.7} />
+              <directionalLight position={[0, 2, -5]} intensity={0.45} />
 
               <TurntableModel
                 url={activeModelUrl}
@@ -407,19 +409,19 @@ export default function ModelViewer({
               />
 
               <mesh position={[0, -0.535, 0]}>
-                <cylinderGeometry args={[0.74, 0.78, 0.04, 64]} />
+                <cylinderGeometry args={[0.62, 0.65, 0.04, 64]} />
                 <meshStandardMaterial color="#2a2e31" roughness={0.65} metalness={0.15} />
               </mesh>
               <mesh position={[0, -0.514, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[0.715, 0.735, 64]} />
-                <meshBasicMaterial color="#4b5158" />
+                <ringGeometry args={[0.595, 0.615, 64]} />
+                <meshBasicMaterial color="#585f68" />
               </mesh>
 
               <ContactShadows
                 position={[0, -0.512, 0]}
-                opacity={0.5}
-                scale={2.2}
-                blur={2.2}
+                opacity={0.68}
+                scale={2.0}
+                blur={2.0}
                 far={1.4}
                 frames={1}
               />

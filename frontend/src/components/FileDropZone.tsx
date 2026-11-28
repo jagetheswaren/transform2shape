@@ -85,6 +85,7 @@ export function FileDropZone({
           id={inputId}
           ref={inputRef}
           type="file"
+          aria-label="Choose photo file"
           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
           className="dropzone-input"
           disabled={disabled}

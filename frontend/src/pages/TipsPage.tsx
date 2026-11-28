@@ -30,7 +30,7 @@ export function TipsPage({ consented = false }: TipsPageProps) {
           <h2 className="panel-title">Don&apos;t (Common Failures)</h2>
           <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px" }}>
             <li>Avoid straight front-on or flat top-down views (causes flattened depth).</li>
-            <li>Avoid cluttered rooms or multiple overlapping objects (`rembg` may merge them).</li>
+            <li>Avoid cluttered rooms or multiple overlapping objects (<code>rembg</code> may merge them).</li>
             <li>Avoid glass, mirrors, chrome, or thin wires/spokes.</li>
             <li>Avoid motion blur or harsh dark shadows that clip parts of the silhouette.</li>
           </ul>
@@ -41,8 +41,8 @@ export function TipsPage({ consented = false }: TipsPageProps) {
         <h2 className="panel-title">Checking Your Result</h2>
         <p style={{ margin: 0, color: "var(--text-secondary)" }}>
           Inspect the Photo Coach score first, then use <strong>Clay</strong> and{" "}
-          <strong>Overhangs</strong> modes in the 3D viewer to check geometry and support angles
-          before slicing your STL.
+          <strong>Overhangs</strong> (shown after a model finishes generating) in the 3D viewer to
+          check geometry and support angles before slicing your STL.
         </p>
       </section>
 

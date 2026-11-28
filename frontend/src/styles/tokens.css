@@ -16,9 +16,9 @@
   --border-strong: #b6afa0;
   --border-viewer: #34393e;
 
-  /* Single accent: signal orange */
-  --accent: #e4572e;
-  --accent-hover: #c94620;
+  /* Single accent: signal orange (AA >= 4.5:1 with both white text & paper surface) */
+  --accent: #c9401a;
+  --accent-hover: #ad3514;
   --accent-soft: #fbe8e2;
 
   --success: #1b6b3a;

@@ -65,7 +65,6 @@ export function FileDropZone({
       <div
         role="button"
         tabIndex={disabled ? -1 : 0}
-        aria-label="Upload an object photo by clicking or dropping a file"
         className={`dropzone ${isDragOver ? "is-dragover" : ""}`}
         onClick={() => !disabled && inputRef.current?.click()}
         onKeyDown={(e) => {

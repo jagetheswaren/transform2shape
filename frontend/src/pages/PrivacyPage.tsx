@@ -19,9 +19,10 @@ export function PrivacyPage({ consented, onResetConsent }: PrivacyPageProps) {
       <section className="panel" style={{ display: "grid", gap: "10px" }}>
         <h2 className="panel-title">Uploaded Photos &amp; 3D Models</h2>
         <p style={{ margin: 0 }}>
-          Uploaded photos, cleaned previews, and generated 3D meshes (`GLB`, `OBJ`, `STL`) are
-          stored temporarily under random UUID job IDs solely to run reconstruction and serve your
-          downloads. All job files are deleted automatically after <strong>1 hour</strong>.
+          Uploaded photos, cleaned previews, and generated 3D meshes (<code>GLB</code>,{" "}
+          <code>OBJ</code>, <code>STL</code>) are stored temporarily under random UUID job IDs
+          solely to run reconstruction and serve your downloads. All job files are deleted
+          automatically after <strong>1 hour</strong>.
         </p>
         <p style={{ margin: 0 }}>
           Your photos are <strong>not</strong> used to train or fine-tune any AI models.
@@ -31,8 +32,9 @@ export function PrivacyPage({ consented, onResetConsent }: PrivacyPageProps) {
       <section className="panel" style={{ display: "grid", gap: "10px" }}>
         <h2 className="panel-title">Browser Storage, Cookies &amp; Ads</h2>
         <p style={{ margin: 0 }}>
-          The Workbench stores your last 10 job IDs and thumbnails locally in `localStorage` so you
-          can reopen recent results. You can delete individual items or clear history at any time.
+          The Workbench stores your last 10 job IDs and thumbnails locally in{" "}
+          <code>localStorage</code> so you can reopen recent results. You can delete individual
+          items or clear history at any time.
         </p>
         <p style={{ margin: 0 }}>
           Optional advertising (such as Google AdSense, when enabled) and analytics scripts are

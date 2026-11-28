@@ -41,7 +41,7 @@ export function ConsentBanner({ choice, onDecide, onOpenPrivacy }: ConsentBanner
             e.preventDefault();
             onOpenPrivacy();
           }}
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent)", fontWeight: 500 }}
         >
           Privacy policy
         </a>

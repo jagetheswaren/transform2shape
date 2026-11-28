@@ -26,16 +26,17 @@ export function AboutPage({ consented = false }: AboutPageProps) {
           </li>
           <li>
             <strong>Generate (rembg + TripoSR):</strong> Isolates the subject, composites onto
-            neutral gray at 85% framing, picks the best resolution (`128` / `192` / `256`) for free
-            VRAM, and predicts a 3D triplane mesh.
+            neutral gray at 85% framing, picks the best resolution (<code>128</code> /{" "}
+            <code>192</code> / <code>256</code>) for free VRAM, and predicts a 3D triplane mesh.
           </li>
           <li>
             <strong>Mesh Doctor:</strong> Drops floating fragments, strips degenerate/duplicate
             faces, repairs normals, fills small holes, computes overhangs, and generates a quality report.
           </li>
           <li>
-            <strong>Output:</strong> Scales `STL` and `OBJ` to your target print height in mm,
-            normalizes `GLB` for the browser turntable, and serves downloadable files.
+            <strong>Output:</strong> Scales <code>STL</code> and <code>OBJ</code> to your target print
+            height in mm, normalizes <code>GLB</code> for the browser turntable, and serves
+            downloadable files.
           </li>
         </ol>
       </section>
@@ -47,7 +48,7 @@ export function AboutPage({ consented = false }: AboutPageProps) {
             <strong>TripoSR</strong> (VAST-AI-Research / Stability AI) — MIT License (pretrained).
           </li>
           <li>
-            <strong>rembg</strong> — MIT License (`u2netp` segmentation).
+            <strong>rembg</strong> — MIT License (<code>u2netp</code> segmentation).
           </li>
           <li>
             <strong>trimesh</strong> &amp; <strong>fast-simplification</strong> — MIT License.

@@ -20,7 +20,6 @@ export function IconButton({
       type={type}
       className="icon-btn"
       aria-pressed={active}
-      aria-label={title || label}
       title={title || label}
       {...rest}
     >
